@@ -1,0 +1,10 @@
+name: text-translator
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "18081:8080"
+      - "18443:8443"
+    volumes:
+      - ./tls:/tls

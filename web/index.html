@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>文本翻译 · Edge / 谷歌 / OpenCode Go</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="stylesheet" href="/style.css?v=1.1" />
+    <script type="module" src="/app.js?v=1.1"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <h1><img alt="" src="/logo.svg" width="36" height="36" />文本翻译</h1>
+        <button id="settings">
+          <span id="dot"></span><span id="current">配置 OpenCode Go</span>
+          <svg viewBox="0 0 24 24">
+            <path d="M3 7h5m4 0h9M3 17h10m4 0h4" />
+            <circle cx="10" cy="7" r="2.5" />
+            <circle cx="15" cy="17" r="2.5" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="engines" role="group" aria-label="翻译引擎">
+        <button data-engine="edge">Edge <small>免费</small></button>
+        <button data-engine="google">谷歌 <small>免费</small></button>
+        <button data-engine="go">OpenCode Go</button>
+      </section>
+      <section class="tools">
+        <div class="languages">
+          <select id="from" aria-label="原文语言"></select>
+          <button id="swap" title="交换语言" aria-label="交换语言">
+            <svg viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4" /></svg>
+          </button>
+          <select id="to" aria-label="目标语言">
+            <option value="auto">中英互译</option>
+          </select>
+        </div>
+        <span id="providerInfo"></span>
+        <label class="style"
+          >翻译风格<select id="tone">
+            <option value="general">通用</option>
+            <option value="technical">技术文档</option>
+            <option value="business">商务</option>
+            <option value="colloquial">日常对话</option>
+            <option value="academic">学术</option>
+            <option value="literary">文学</option>
+          </select></label
+        >
+      </section>
+      <div class="editors">
+        <section class="panel">
+          <div class="row">
+            <label for="input">原文</label
+            ><button id="clear" class="quiet">清空</button>
+          </div>
+          <textarea
+            dir="auto"
+            id="input"
+            autofocus
+            placeholder="输入或粘贴要翻译的文本…"
+            spellcheck="false"
+          ></textarea>
+          <div class="row actions">
+            <span id="count">0 字符</span>
+            <div>
+              <kbd>Ctrl + Enter</kbd
+              ><button class="primary" id="translate">翻译</button>
+            </div>
+          </div>
+        </section>
+        <section class="panel right">
+          <div class="row">
+            <label for="result">译文</label><span id="target"></span>
+          </div>
+          <textarea
+            dir="auto"
+            id="result"
+            readonly
+            placeholder="译文将显示在这里"
+          ></textarea>
+          <div class="row actions">
+            <span id="state" role="status"></span
+            ><button id="copy" disabled>
+              <svg viewBox="0 0 24 24">
+                <rect x="8" y="8" width="13" height="13" rx="2" />
+                <path d="M15 5V4q0-2-2-2H5Q3 2 3 4v9q0 2 2 2h1" /></svg
+              >复制译文
+            </button>
+          </div>
+        </section>
+      </div>
+      <p id="error" role="alert"></p>
+      <footer>
+        <span id="hint">中英互译会将中文译为英文，其他语言译为中文。</span>
+        <a href="https://github.com/Fracizz/text-translator">开放源代码 ↗</a>
+      </footer>
+    </main>
+    <dialog aria-labelledby="title">
+      <form id="config">
+        <div class="row">
+          <h2 id="title">OpenCode Go 设置</h2>
+          <button type="button" id="close" aria-label="关闭">×</button>
+        </div>
+        <p id="secure"></p>
+        <label for="key">API Key</label>
+        <input
+          id="key"
+          type="password"
+          autocomplete="off"
+          placeholder="粘贴 OpenCode Go API Key"
+          required
+        />
+        <label class="remember"
+          ><input type="checkbox" id="remember" />在此浏览器记住密钥</label
+        >
+        <div class="row">
+          <label for="models">翻译模型</label
+          ><button type="button" class="quiet" id="refresh">
+            获取可用模型
+          </button>
+        </div>
+        <select id="models">
+          <option value="">根据密钥自动获取</option>
+        </select>
+        <input
+          id="manual"
+          type="text"
+          placeholder="输入工作区已启用的模型 ID"
+          aria-label="自定义模型 ID"
+          hidden
+        />
+        <p id="notice" role="status"></p>
+        <div class="row">
+          <button type="button" id="forget">清除密钥</button
+          ><button class="primary" id="save">保存设置</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

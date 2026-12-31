@@ -1,0 +1,10 @@
+*
+!build.mjs
+!main.go
+!free.test.mjs
+!web/
+!upstream/
+!LICENSE
+web/source.zip
+web/prompt.js
+web/widget.js

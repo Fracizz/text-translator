@@ -1,0 +1,14 @@
+/tls/
+/server
+/ca-certificates.crt
+/web/source.zip
+/web/prompt.js
+/web/widget.js
+.env
+.env.*
+*.key
+*.pem
+*.crt
+*.pfx
+*.p12
+node_modules/
